@@ -1,0 +1,46 @@
+{
+    "version": "0.3.11",
+    "description": "Find out what fills a Windows drive and clean it safely: caches, duplicates, old project outputs, local AI models and games",
+    "homepage": "https://tarokit.com/en/tarodisk/",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "Settings and scan results are kept in %LOCALAPPDATA%\\TaroKit\\DiskInspector, also after an update or uninstall.",
+        "Update with 'scoop update tarodisk'. Close TaroDisk and any AI program connected to its MCP server first.",
+        "To connect an AI program, use the MCP command: tarodisk-mcp"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/usetarokit/tarodisk/releases/download/v0.3.11/TaroKit-DiskInspector-Portable-0.3.11.zip",
+            "hash": "04bdf9647c3c78de254453c6ea02440b3e324871541d4496dbdc202e49043b29"
+        }
+    },
+    "bin": [
+        [
+            "TaroKitDiskInspector.exe",
+            "tarodisk"
+        ],
+        [
+            "TaroDiskMCP.exe",
+            "tarodisk-mcp"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "TaroKitDiskInspector.exe",
+            "TaroDisk"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/usetarokit/tarodisk"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/usetarokit/tarodisk/releases/download/v$version/TaroKit-DiskInspector-Portable-$version.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS-$version.txt"
+        }
+    }
+}
